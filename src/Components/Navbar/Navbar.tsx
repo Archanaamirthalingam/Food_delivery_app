@@ -2,7 +2,8 @@ import { useState } from "react";
 import { assets } from "../../assets/assets";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import {SignupContext} from 'Signup'
+import { useNavigate } from "react-router-dom";
+import {useAuth} from "../../Pages/AuthContext";
 
 interface MenuItems {
   home: string;
@@ -12,13 +13,13 @@ interface MenuItems {
 }
 
 const Navbar = () => {
+  const {isLoggedIn,Logout}=useAuth()
+  const navigate=useNavigate()
   const [toggle, setToggle] = useState(false);
-  const[open,setOpen]=useState(false)
-
-  const ToggleSignup=()=>{
-    setOpen(!open)
+  const [profiletoggle,setProfileToggle]=useState(false)
+  const toggleSignup=()=>{
+    navigate('/Signup')
   }
-
   const [menu, setMenu] = useState<MenuItems>({
     home: "Home",
     menu: "Menu",
@@ -40,7 +41,7 @@ const Navbar = () => {
           {menuList.map((item) => (
             <li
               key={item}
-              className="cursor-pointer hover:text-red-500 transition-colors duration-300"
+              className="cursor-pointer font-medium hover:text-orange-500 transition-colors duration-300"
             >
               {item}
             </li>
@@ -50,7 +51,36 @@ const Navbar = () => {
         <div className="flex gap-10 items-center">
           <img src={assets.search_icon} alt="search"  />
           <img src={assets.basket_icon} alt="basket"  />
-          <button className="w-20 h-18 border border-orange-600 rounded hover:bg-orange-400  text-black" onClick={ToggleSignup} >Sign In</button>
+
+
+          <div className="relative">
+                <button onClick={() => setProfileToggle(!profiletoggle)}>
+                  <img src={assets.profile_icon} alt="profile" />
+                </button>
+
+                {profiletoggle && (
+                  <div className="absolute right-0 mt-2 flex items-center">
+                    {isLoggedIn ? (
+                      
+                      <button
+                        className="w-24 py-2 bg-white border hover:text-white font-medium border-orange-600 rounded hover:bg-orange-400 text-black shadow-md"
+                        onClick={() => {
+                          Logout();
+                          navigate("/Signin");
+                        }}>  <img src={assets.logout_icon} alt="logout" className="w-5 h-5 " />   Sign Out</button>
+                    ) : (
+                      <button
+                        className="w-24 py-2 bg-white border font-medium hover:text-white border-orange-600 rounded hover:bg-orange-400 text-black shadow-md"
+                        onClick={toggleSignup}
+                      >
+                        Sign In
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+
 
           <button className="md:hidden" onClick={() => setToggle(!toggle)}>
             <FontAwesomeIcon icon={faBars} size="xl" />
