@@ -1,7 +1,7 @@
 import React from 'react'
 import Navbar from './Components/Navbar/Navbar'
 import { Routes,Route } from 'react-router-dom'
-import Home from './Home/Home'
+import Products from './Pages/Products'
 import Signin from './Pages/Signin'
 import Signup from './Pages/Signup'
 import AuthContextProvider from './Pages/AuthContext'
@@ -11,7 +11,7 @@ const App = () => {
       <AuthContextProvider>
       <Navbar/>
       <Routes>
-        <Route path='Home' element={<Home/>}/>
+        <Route path='Products' element={<Products/>}/>
         <Route path='Signin' element={<Signin/>}/>
         <Route path='Signup' element={<Signup/>}/>
       </Routes>

@@ -82,7 +82,7 @@ const Signup = () => {
 
 
   return (
-   <div className="min-h-screen flex justify-center items-center bg-gray-100">
+   <div className="min-h-screen flex justify-center mt-4 rounded items-center bg-gray-100">
         <form 
             onSubmit={handleSumit} 
             className="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm flex flex-col gap-4"

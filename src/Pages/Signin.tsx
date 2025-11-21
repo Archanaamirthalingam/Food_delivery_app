@@ -33,7 +33,7 @@ const Signin = () => {
             if(matched){
                 Login()
                 alert('Login Successful')
-                navigate('/Home')
+                navigate('/Products')
             }
             else{
                 alert('Invalid Credentials')
@@ -53,7 +53,7 @@ const Signin = () => {
 
     
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
+    <div className="min-h-screen flex justify-center items-center mt-4 rounded bg-gray-100">
         <form 
             onSubmit={handleSubmit}
             className="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm flex flex-col gap-4"
