@@ -20,6 +20,9 @@ const Navbar = () => {
   const toggleSignup=()=>{
     navigate('/Signup')
   }
+  const handleBasket=()=>{
+    navigate('/Cart')
+  }
   const [menu, setMenu] = useState<MenuItems>({
     home: "Home",
     menu: "Menu",
@@ -50,7 +53,7 @@ const Navbar = () => {
 
         <div className="flex gap-10 items-center">
           <img src={assets.search_icon} alt="search"  />
-          <img src={assets.basket_icon} alt="basket"  />
+          <button onClick={handleBasket}><img src={assets.basket_icon} alt="basket"  /></button>
 
 
           <div className="relative">

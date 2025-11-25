@@ -10,7 +10,11 @@ const ProductsService={
         }
         const getProductdata=await getProduct.data
         return getProductdata
-    }
+    },
+
+    
+
+
 }
 
 export default ProductsService
